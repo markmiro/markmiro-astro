@@ -31,7 +31,8 @@ const themes = Object.fromEntries(
   import type { Theme } from "huet";
   import { CUSTOM_PRESET, readCustomTheme } from "@/lib/customTheme";
 
-  // Applies the theme picked in ThemePicker.tsx and recolors images into it.
+  // Applies the theme picked in ThemePicker.tsx and recolors images, videos
+  // and iframes into it.
   // Not part of the React island, so images on a non-default preset start
   // recoloring without waiting for huet-react to load.
 
@@ -52,6 +53,7 @@ const themes = Object.fromEntries(
     if (!theme && !recoloring) return;
     recoloring = true;
     import("@/lib/recolorImages").then((module) => module.recolorImages(theme));
+    import("@/lib/recolorMedia").then((module) => module.recolorMedia(theme));
   }
   recolorImages();
 

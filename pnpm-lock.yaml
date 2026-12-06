@@ -52,10 +52,10 @@ importers:
         version: 4.4.0
       huet:
         specifier: github:markmiro/huet#dist
-        version: https://codeload.github.com/markmiro/huet/tar.gz/f12fe9fd091937d7549558e40becad143cec9745
+        version: https://codeload.github.com/markmiro/huet/tar.gz/aeb24139270190deec3a696428d3fa46f2fe8ced
       huet-react:
         specifier: github:markmiro/huet#dist-react
-        version: https://codeload.github.com/markmiro/huet/tar.gz/09dc39c375414eface7f7c0c0c6470f21dd82967(@types/react@19.3.0)(date-fns@4.4.0)(huet@https://codeload.github.com/markmiro/huet/tar.gz/f12fe9fd091937d7549558e40becad143cec9745)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: https://codeload.github.com/markmiro/huet/tar.gz/7d387c45ca99e19646cfb4cebf8daaca36d8d3e1(@types/react@19.3.0)(date-fns@4.4.0)(huet@https://codeload.github.com/markmiro/huet/tar.gz/aeb24139270190deec3a696428d3fa46f2fe8ced)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       lodash:
         specifier: 4.18.1
         version: 4.18.1
@@ -1922,16 +1922,16 @@ packages:
   http-cache-semantics@4.2.0:
     resolution: {integrity: sha512-dTxcvPXqPvXBQpq5dUr6mEMJX4oIEFv6bwom3FDwKRDsuIjjJGANqhBuoAn9c1RQJIdAKav33ED65E2ys+87QQ==}
 
-  huet-react@https://codeload.github.com/markmiro/huet/tar.gz/09dc39c375414eface7f7c0c0c6470f21dd82967:
-    resolution: {gitHosted: true, integrity: sha512-aq8iDJ9ku+C2uToSDyI9G6ZAW/QK9DpYtCETPQePzAHR9gTF/+L1yIjNh5phCWlP7Pl55M1OKO3M6VRC25z6dg==, tarball: https://codeload.github.com/markmiro/huet/tar.gz/09dc39c375414eface7f7c0c0c6470f21dd82967}
+  huet-react@https://codeload.github.com/markmiro/huet/tar.gz/7d387c45ca99e19646cfb4cebf8daaca36d8d3e1:
+    resolution: {gitHosted: true, integrity: sha512-q7ROv3D1TdcLYIydD2elN93sd1XMuCmUTEbOX4gWuxSs3CCLtH4NA3jrbI4O/Yy4T6c9bsjFoSSmLVbAgdKtWA==, tarball: https://codeload.github.com/markmiro/huet/tar.gz/7d387c45ca99e19646cfb4cebf8daaca36d8d3e1}
     version: 1.0.0-alpha.1
     peerDependencies:
       huet: ^1.0.0-alpha.1
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
 
-  huet@https://codeload.github.com/markmiro/huet/tar.gz/f12fe9fd091937d7549558e40becad143cec9745:
-    resolution: {gitHosted: true, integrity: sha512-Tay9XK54L36RclqnPNVVR6eA/Klz7okXrOOGUZa/iF598k+K8egSL0XgOkJXGMSlJEtbBSygquVmAW9UNXMjQg==, tarball: https://codeload.github.com/markmiro/huet/tar.gz/f12fe9fd091937d7549558e40becad143cec9745}
+  huet@https://codeload.github.com/markmiro/huet/tar.gz/aeb24139270190deec3a696428d3fa46f2fe8ced:
+    resolution: {gitHosted: true, integrity: sha512-Iwn5Oz+I8LGrWiTh+IspApwYTpvHR9oILQyrUMD8ezDLYrV/do9hlwvLA4KZ7zHFjE/nXf7Cq7ChAMwNkkUqcA==, tarball: https://codeload.github.com/markmiro/huet/tar.gz/aeb24139270190deec3a696428d3fa46f2fe8ced}
     version: 1.0.0-alpha.1
     hasBin: true
 
@@ -4609,13 +4609,13 @@ snapshots:
 
   http-cache-semantics@4.2.0: {}
 
-  huet-react@https://codeload.github.com/markmiro/huet/tar.gz/09dc39c375414eface7f7c0c0c6470f21dd82967(@types/react@19.3.0)(date-fns@4.4.0)(huet@https://codeload.github.com/markmiro/huet/tar.gz/f12fe9fd091937d7549558e40becad143cec9745)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+  huet-react@https://codeload.github.com/markmiro/huet/tar.gz/7d387c45ca99e19646cfb4cebf8daaca36d8d3e1(@types/react@19.3.0)(date-fns@4.4.0)(huet@https://codeload.github.com/markmiro/huet/tar.gz/aeb24139270190deec3a696428d3fa46f2fe8ced)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@tabler/icons-react': 3.50.0(react@19.3.0)
       chroma-js: 2.6.0
       file-saver: 2.0.5
-      huet: https://codeload.github.com/markmiro/huet/tar.gz/f12fe9fd091937d7549558e40becad143cec9745
+      huet: https://codeload.github.com/markmiro/huet/tar.gz/aeb24139270190deec3a696428d3fa46f2fe8ced
       lodash-es: 4.18.1
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
@@ -4624,7 +4624,7 @@ snapshots:
       - '@types/react'
       - date-fns
 
-  huet@https://codeload.github.com/markmiro/huet/tar.gz/f12fe9fd091937d7549558e40becad143cec9745:
+  huet@https://codeload.github.com/markmiro/huet/tar.gz/aeb24139270190deec3a696428d3fa46f2fe8ced:
     dependencies:
       '@types/chroma-js': 3.1.3
       chroma-js: 2.6.0

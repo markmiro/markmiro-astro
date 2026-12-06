@@ -9,7 +9,6 @@ import icon from "astro-icon";
 import tailwindcss from "@tailwindcss/vite";
 import { huetShikiTheme } from "huet";
 import { worktreePorts } from "./scripts/worktree-ports.mjs";
-import { bucketUrl } from "./src/lib/s3.ts";
 import { imageProxies } from "./src/lib/imageProxies.ts";
 
 const FALLBACK_TAILSCALE_HOST = "mbp.tail0fff0.ts.net";
@@ -69,7 +68,8 @@ const contentTypes = {
 
 // In dev, `s3File` points at /s3/, served from the local bucket mirror
 // (`bun run s3-down`) so new files show up before they're uploaded. Anything
-// missing locally redirects to the bucket.
+// missing locally redirects to the bucket through the proxy below, so it stays
+// same-origin and huet can still read its pixels.
 const localS3 = {
   name: "local-s3",
   configureServer(server) {
@@ -78,7 +78,7 @@ const localS3 = {
       const file = path.join(mirror, key);
       const isFile = file.startsWith(mirror + path.sep) && statSync(file, { throwIfNoEntry: false })?.isFile();
       if (!isFile) {
-        res.writeHead(302, { Location: `${bucketUrl}/${key}` }).end();
+        res.writeHead(302, { Location: `/proxy/s3/${key}` }).end();
         return;
       }
       res.setHeader("Content-Type", contentTypes[path.extname(file).toLowerCase()] ?? "application/octet-stream");
@@ -87,16 +87,24 @@ const localS3 = {
   },
 };
 
-// In dev, stands in for vercel.json's image proxy rewrites.
+// In dev, stands in for vercel.json's image proxy rewrites. Passes range
+// requests through, so proxied videos can seek.
 const imageProxy = {
   name: "image-proxy",
   configureServer(server) {
     for (const [prefix, origin] of Object.entries(imageProxies)) {
       server.middlewares.use(prefix, async (req, res) => {
-        const upstream = await fetch(origin + req.url);
-        res.writeHead(upstream.status, {
-          "Content-Type": upstream.headers.get("content-type") ?? "application/octet-stream",
+        const upstream = await fetch(origin + req.url, {
+          headers: req.headers.range ? { Range: req.headers.range } : {},
         });
+        const headers = {
+          "Content-Type": upstream.headers.get("content-type") ?? "application/octet-stream",
+        };
+        for (const name of ["accept-ranges", "content-range"]) {
+          const value = upstream.headers.get(name);
+          if (value) headers[name] = value;
+        }
+        res.writeHead(upstream.status, headers);
         res.end(Buffer.from(await upstream.arrayBuffer()));
       });
     }
