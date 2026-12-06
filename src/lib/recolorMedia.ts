@@ -1,41 +1,28 @@
 import type { Theme } from "huet";
 import { mountIframes, mountVideos } from "huet/images";
-import { readableUrl, unrecolored } from "./imageProxies";
+import { readableUrl } from "./imageProxies";
 
 /*
   Recolors the page's videos and iframes into a huet preset, alongside
-  recolorImages.ts.
-
-  Videos (S3Video.astro) get a canvas laid over them that redraws each frame
-  through the preset on the GPU, while the video plays underneath. Their
-  pixels are read through the site's proxies (imageProxies.ts), like images.
-
-  Iframes (CodeSandbox embeds, YouTube players) belong to other sites and
-  can't be read, so huet approximates the preset with blend layers over them:
-  black and white land where the preset puts them, other colors only roughly.
-
-  Both show the original while hovered, which is also when they're used: the
-  canvas would otherwise cover a video's controls.
+  recolorImages.ts. Videos are redrawn frame by frame, read through the site's
+  proxies like images. Iframes belong to other sites and can't be read, so
+  huet approximates the preset with blend layers over them. Both show the
+  original while hovered, so their controls stay usable.
 */
 
-const SELECTOR_OPTIONS = (tag: string) => ({
-  selector: `${tag}:not(${unrecolored} ${tag})`,
-  hoverOriginal: true,
-});
-
-let videos: ReturnType<typeof mountVideos> | null = null;
-let iframes: ReturnType<typeof mountIframes> | null = null;
+let mounts: { update(theme: Theme): void; destroy(): void }[] | null = null;
 
 /** Recolor every video and iframe into `theme`, or put the originals back if it's null. */
 export function recolorMedia(theme: Theme | null) {
   if (!theme) {
-    videos?.destroy();
-    iframes?.destroy();
-    videos = iframes = null;
-    return;
+    mounts?.forEach((mount) => mount.destroy());
+    mounts = null;
+  } else if (mounts) {
+    mounts.forEach((mount) => mount.update(theme));
+  } else {
+    mounts = [
+      mountVideos(document.body, theme, { selector: "video", hoverOriginal: true, readableUrl }),
+      mountIframes(document.body, theme, { selector: "iframe", hoverOriginal: true }),
+    ];
   }
-  if (videos) videos.update(theme);
-  else videos = mountVideos(document.body, theme, { ...SELECTOR_OPTIONS("video"), readableUrl });
-  if (iframes) iframes.update(theme);
-  else iframes = mountIframes(document.body, theme, SELECTOR_OPTIONS("iframe"));
 }
