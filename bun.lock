@@ -702,9 +702,9 @@
 
     "http-cache-semantics": ["http-cache-semantics@4.2.0", "", {}, "sha512-dTxcvPXqPvXBQpq5dUr6mEMJX4oIEFv6bwom3FDwKRDsuIjjJGANqhBuoAn9c1RQJIdAKav33ED65E2ys+87QQ=="],
 
-    "huet": ["huet@github:markmiro/huet#f12fe9f", { "dependencies": { "@types/chroma-js": "^3.1.3", "chroma-js": "^2.6.0" }, "bin": { "huet": "./dist/check.mjs" } }, "markmiro-huet-f12fe9f", "sha512-WLohB0+KIVrluN8vjsBEOKVEFbeW3JPiG/mlWeTTEg4UKlcgm927p4D6tyPkzPvZjRyQuRhywZFVm/mOS/mb+Q=="],
+    "huet": ["huet@github:markmiro/huet#aeb2413", { "dependencies": { "@types/chroma-js": "^3.1.3", "chroma-js": "^2.6.0" }, "bin": { "huet": "./dist/check.mjs" } }, "markmiro-huet-aeb2413", "sha512-G1Gkx3mGxHVem5GVReUsLQgJdI9QDPzV5xl6WCMmv2fQLJGsxsCw+qcy+pZqW/IN2keAkb/6VUKSnUrnl3X6QQ=="],
 
-    "huet-react": ["huet-react@github:markmiro/huet#09dc39c", { "dependencies": { "@base-ui/react": "^1.9.0", "@tabler/icons-react": "^3.50.0", "chroma-js": "^2.6.0", "file-saver": "^2.0.5", "lodash-es": "^4.18.1" }, "peerDependencies": { "huet": "^1.0.0-alpha.1", "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "markmiro-huet-09dc39c", "sha512-HYWQ40UtRwkwuxaTAbS7QM/msCcmrWBax31qBGyQCCgcJfg8d0dOZySsFIU6CxgNwUIh2VhbAJ0Iz04CtsXSlg=="],
+    "huet-react": ["huet-react@github:markmiro/huet#7d387c4", { "dependencies": { "@base-ui/react": "^1.9.0", "@tabler/icons-react": "^3.50.0", "chroma-js": "^2.6.0", "file-saver": "^2.0.5", "lodash-es": "^4.18.1" }, "peerDependencies": { "huet": "^1.0.0-alpha.1", "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "markmiro-huet-7d387c4", "sha512-Vagvatv1BMA5ego7/U7ryTwRljJUGI5YX6ZN0vdrX9YPyn/wqKhhMjNXYkB02NwZhjw62b+oWPGkhxN7Nq55gQ=="],
 
     "image-size": ["image-size@2.0.4", "", { "bin": { "image-size": "bin/image-size.js" } }, "sha512-QRUkFFsRV/6fuESxb9Vkq+a0LkSrgKXuc2NEqfikiXxxN/G3tjWt5EVUlMaImRBZRZK/jRBEbYvpPYZL8t08Zw=="],
 

@@ -1,6 +1,6 @@
 import type { Theme } from "huet";
 import { recolorImage } from "huet/images";
-import { imageProxies, unrecolored } from "./imageProxies";
+import { readableUrl, unrecolored } from "./imageProxies";
 
 /*
   Recolors the page's images into a huet preset, client side. huet reads each
@@ -22,14 +22,6 @@ import { imageProxies, unrecolored } from "./imageProxies";
   `data-recolored`, so the originals never flash. Switching presets on a page
   shows the originals until their recolored versions are ready.
 */
-
-/** A same-origin URL for an image's pixels, if there's a way to read them. */
-function readableUrl(src: string) {
-  const url = new URL(src, location.href);
-  if (url.origin === location.origin) return url.href;
-  const proxy = Object.entries(imageProxies).find(([, origin]) => origin === url.origin);
-  return proxy && proxy[0] + url.pathname + url.search;
-}
 
 // How far images go toward the theme is the theme's own `images` setting
 // (palette.ts sets the presets').
