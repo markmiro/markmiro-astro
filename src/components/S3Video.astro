@@ -5,11 +5,12 @@ export interface Props {
 }
 
 const { src } = Astro.props;
+const type = src.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4";
 ---
 
 {/* TODO: make it loop (https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loop) and autoplay */}
 <video controls autoplay id="video" class="w-full border border-c30 rounded-lg shadow-md">
-  <source src={s3File(src)} type="video/webm" />
+  <source src={s3File(src)} type={type} />
 </video>
 <script>
   const $video = document.getElementById("video") as HTMLVideoElement;
