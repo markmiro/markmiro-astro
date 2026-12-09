@@ -6,16 +6,28 @@ export interface Props {
 
 const { src } = Astro.props;
 const type = src.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4";
+// Children become the caption, like S3Image.
+const hasCaption = Astro.slots.has("default");
+const Figure = hasCaption ? "figure" : Fragment;
 ---
 
-{/* TODO: make it loop (https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/loop) and autoplay */}
-<video controls autoplay id="video" class="w-full border border-c30 rounded-lg shadow-md">
-  <source src={s3File(src)} type={type} />
-</video>
-<script>
-  const $video = document.getElementById("video") as HTMLVideoElement;
-  if ($video) {
-    $video.loop = true;
-    $video.autoplay = true;
+{/* Browsers only autoplay muted video; these clips have no audio. */}
+<Figure>
+  <video
+    controls
+    autoplay
+    loop
+    muted
+    playsinline
+    class="w-full border border-c30 rounded-lg shadow-md"
+  >
+    <source src={s3File(src)} type={type} />
+  </video>
+  {
+    hasCaption && (
+      <figcaption>
+        <slot />
+      </figcaption>
+    )
   }
-</script>
+</Figure>

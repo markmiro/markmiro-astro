@@ -17,7 +17,11 @@ const allProjects = await getCollection(
         <div class="group-hover:underline">{project.data.title}</div>
         {project.data.date && <ProjectItemDate date={project.data.date} />}
       </div>
-      <ProjectImageThumb slug={project.id} src={project.data.image} />
+      <ProjectImageThumb
+        slug={project.id}
+        src={project.data.image}
+        alt={project.data.imageAlt}
+      />
       {project.data.description && (
         <div class="text-sm my-1 leading-snug text-c60">
           {project.data.description}

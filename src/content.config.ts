@@ -24,6 +24,11 @@ const projects = defineCollection({
     date: z.string(),
     draft: z.boolean().default(false),
     image: z.string().optional(),
+    // Describes the preview image for screen readers and search.
+    imageAlt: z.string().optional(),
+    // Longer title for the browser tab and link previews; the page heading
+    // keeps `title`.
+    metaTitle: z.string().optional(),
     primaryLink: z.string().optional(),
     primaryLinkText: z.string().optional(),
     source: z.string().optional(),

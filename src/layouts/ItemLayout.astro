@@ -7,6 +7,8 @@ import Nav from "@/components/Nav.astro";
 
 export interface Props {
   title: string;
+  // Replaces `title` in the browser tab and link previews, not the heading.
+  metaTitle?: string;
   description: string;
   image?: string;
   frontmatter?: Frontmatter;
@@ -14,6 +16,7 @@ export interface Props {
 
 const { frontmatter } = Astro.props;
 const title = Astro.props.title || frontmatter?.title || "Untitled";
+const metaTitle = Astro.props.metaTitle || title;
 const description = Astro.props.description || frontmatter?.description || "";
 const image = Astro.props.image || frontmatter?.image || "";
 ---
@@ -22,9 +25,9 @@ const image = Astro.props.image || frontmatter?.image || "";
 <html lang="en">
   <head>
     <Head />
-    <title>{title} • Mark Miro</title>
+    <title>{metaTitle} • Mark Miro</title>
     <Meta
-      title={title}
+      title={metaTitle}
       description={description}
       image={image}
       pageType="article"

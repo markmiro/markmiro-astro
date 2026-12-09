@@ -3,9 +3,10 @@ import { s3File } from "@/lib/s3";
 export interface Props {
   slug?: string;
   src?: string;
+  alt?: string;
 }
 
-const { slug, src } = Astro.props;
+const { slug, src, alt } = Astro.props;
 const imageSrc =
   src || (slug && s3File(`figma-export/project-thumb-${slug}-1x.png`));
 const imageSrcset = src
@@ -20,7 +21,7 @@ const imageSrcset = src
     <div class="not-prose aspect-2/1 border border-c30 rounded-lg bg-c4 overflow-hidden shadow-md shadow-black/15 transition-all group-hover:scale-[99%]">
       <img
         class="size-full"
-        alt={`Project ${slug || "preview"} preview image`}
+        alt={alt ?? `Project ${slug || "preview"} preview image`}
         src={imageSrc}
         srcset={imageSrcset}
       />
