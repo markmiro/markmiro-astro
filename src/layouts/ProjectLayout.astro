@@ -19,11 +19,20 @@ const image =
   frontmatter.image || s3File(`figma-export/project-${slug}-1x.png`);
 ---
 
-<ItemLayout title={title} description={description} image={image}>
+<ItemLayout
+  title={title}
+  metaTitle={frontmatter.metaTitle}
+  description={description}
+  image={image}
+>
   <!-- Hovering the image highlights the primary link like hovering it does. -->
   <div class="not-prose group/project">
     <a class="project-image-link" href={frontmatter.primaryLink}>
-      <ProjectImage slug={slug} src={frontmatter.image} />
+      <ProjectImage
+        slug={slug}
+        src={frontmatter.image}
+        alt={frontmatter.imageAlt}
+      />
     </a>
     <div class="flex flex-wrap items-center gap-3 text-sm mt-2 text-c60">
       {

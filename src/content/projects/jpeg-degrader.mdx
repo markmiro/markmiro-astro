@@ -1,7 +1,9 @@
 ---
 draft: false
 title: JPEG Degrader
-description: Bake an image by recursively running JPEG compression on it (with filters).
+metaTitle: "JPEG Degrader: JPEG artifacts that behave like Game of Life"
+description: Recompress an image as JPEG over and over while rotating its hue, and the compression artifacts start to move like a cellular automaton or a reaction-diffusion system.
+imageAlt: The word “jpeg” in pink on a dark gray square, with blocky pink, green and orange JPEG artifacts spreading out on both sides
 primaryLink: https://markmiro.github.io/jpeg-text-degrader
 primaryLinkText: Visit Site
 source: https://github.com/markmiro/jpeg-text-degrader
@@ -16,21 +18,26 @@ import { Tweet, YouTube } from "astro-embed";
 
 ## Results
 
+<S3Video src="projects/jpeg-degrader/vid.webm">
+  The word “testing” recompressed as JPEG on every frame with a hue rotation.
+  Blocks of artifacts grow, break apart and die out around the letters.
+</S3Video>
+
 <Images />
 
 ## Summary
 
-This project is a fun way to "bake" an image by recursively running JPEG compression on it (with filters) to create interesting effects.
+Recompress an image as JPEG over and over, rotate its hue a little on each pass, and the JPEG artifacts stop behaving like noise. They spread, die out and come back like cells in [Conway's Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life), or like the patterns of a [reaction-diffusion system](https://en.wikipedia.org/wiki/Reaction%E2%80%93diffusion_system). These emergent patterns come from a lossy image format and a color filter alone. There's no cellular automaton anywhere in the code.
 
-<S3Video src="projects/jpeg-degrader/vid.webm" />
+The project started as a way to "bake" an image: recompression with filters, repeated until the generation loss piles up into something interesting. Plain recompression soon settles down and stops changing. The hue rotation is what keeps it moving.
 
 ## Goals
 
-My initial goal was to algorithmically take a jpeg and then compress it, and then compress it again and again while recording the process. I continued to play with it until I discovered that rotating the hue on each iteration caused the JPEG artifacts to behave like [Conway's Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life), or a [reaction-diffusion system](https://en.wikipedia.org/wiki/Reaction%E2%80%93diffusion_system).
+My initial goal was to algorithmically take a JPEG, compress it, and then compress it again and again while recording the process. I kept playing with it, adding filters, until I found that rotating the hue on each iteration made the artifacts come alive.
 
 ## Solution
 
-There's 3 parts to this:
+It's a loop:
 
 1. Draw something to an HTML [canvas](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement).
 2. Generate a degraded JPEG image from the canvas.
@@ -54,8 +61,10 @@ Suppose a setup like this:
 We convert the canvas to an image like this:
 
 ```js
-$img.src = canvas.toDataURL("image/jpeg", 80);
+$img.src = $canvas.toDataURL("image/jpeg", 0.8);
 ```
+
+The quality argument is a number from 0 to 1. A value outside that range, like 80, makes the browser fall back to its default quality.
 
 And we draw the image back onto the canvas like so:
 
@@ -65,17 +74,51 @@ ctx.drawImage($img, 0, 0);
 
 Do this enough times and we "bake" our image.
 
-<S3Image src="projects/jpeg-degrader/crush.jpeg" />
+<S3Image
+  src="projects/jpeg-degrader/crush.jpeg"
+  alt="The word “crush” in magenta on white, with a faint halo of JPEG artifacts around the letters"
+/>
 
-<S3Image src="projects/jpeg-degrader/crush-2.jpeg" />
+<S3Image
+  src="projects/jpeg-degrader/crush-2.jpeg"
+  alt="The word “crush” after many more JPEG passes: the white background has turned a blocky gray and the magenta letters have a ringing pink outline"
+/>
 
 Because the browser APIs don't have an option to provide sharpness, you won't get the exact same effect. However, with a few modifications and tweaks, we can get some nice effects.
 
+The step that makes the artifacts move is a hue rotation. Canvas filters apply when you draw, so setting `ctx.filter` before drawing the image back rotates the hue on every pass. These values come from the first preset in the demo:
+
+```js
+function step() {
+  ctx.filter = "hue-rotate(28deg)";
+  ctx.drawImage($img, 0, 0);
+  $img.onload = () => requestAnimationFrame(step);
+  $img.src = $canvas.toDataURL("image/jpeg", 0.66);
+}
+```
+
+The demo puts more into the same filter: brightness, saturation, invert and contrast sit next to the hue rotation. Its burst mode scales the image up a little on each pass so the artifacts spread outward, and its flame mode stretches it vertically. It can also redraw the text on every frame over a translucent wash of the background color.
+
 Add a few more tweaks and filters, and you get this:
 
-<S3Image src="projects/jpeg-degrader/results/ezgif-5-ca0acd317f.gif" />
+<S3Image
+  src="projects/jpeg-degrader/results/ezgif-5-ca0acd317f.gif"
+  alt="Animation of the word “crush” in purple, recompressed frame by frame with filters: the letter edges flash magenta, yellow and green, then fade back"
+/>
 
 I used [ezgif](https://ezgif.com/) to shrink the GIFs and to further refine them (cropping, removing frames, looping, etc).
+
+## Why it keeps moving
+
+Recompressing a JPEG at the same settings doesn't degrade it forever. After enough passes the image reaches a fixed point that the encoder leaves untouched ([Tamper-evident Image using JPEG Fixed Points](https://arxiv.org/abs/2504.17594) studies this). In a Chromium test on a 320 × 200 canvas of red text at quality 0.66, no pixel changed after the 21st pass.
+
+Adding a 28° hue rotation to each pass keeps it going much longer, but not forever. The same test was still changing after 300 passes, with about 13,000 of the 64,000 pixels changing on each of the first passes and about 2,500 by pass 300. At pass 481 it started repeating itself: from there it plays the same 132 frames in a loop. The image can only take a finite number of states, so every run like this ends in a loop sooner or later. What changes is how soon. Rotations from 1° to 19° froze completely within 165 passes, because the hue rotation and the JPEG rounding cancel each other out exactly. At 33° and from 39° to 49°, the test didn't repeat within 20,000 passes. In the demo, the text can be redrawn on every frame, which gives the artifacts fresh edges to grow from.
+
+Why does a hue rotation keep the artifacts moving? JPEG stores color as two channels, and it rounds both of them to a grid of allowed values in 8 × 8 blocks. A hue rotation turns each color by an angle in the plane of those two channels, so a color that sat on the grid lands between grid points and gets rounded again on the next pass. When I rotated the color channels directly by 90° and 180°, which map the grid onto itself, the test fell into a 4-frame and a 2-frame loop within 30 passes.
+
+Two other explanations I'd guessed at didn't hold up. The first was that the hue rotation moves detail between brightness and color. It barely touches brightness, and rotating JPEG's color channels directly, which keeps brightness fixed, also kept changing for hundreds of passes. The second was that it matters that JPEG throws away more color than brightness. Chromium does store color at half resolution and round it more coarsely than brightness, but that makes the image settle sooner, not later. In [Pillow](https://python-pillow.github.io/), which reproduces the Chromium numbers closely, the 28° run with full-resolution color didn't repeat within 20,000 passes.
+
+The nearest relative I know of is [Turing Patterns in Photoshop](https://archive.bridgesmathart.org/2015/bridges2015-459.html) (Andrew Werth, Bridges 2015), which gets Turing patterns by repeatedly blurring and sharpening an image. Here, JPEG compression plays the part of the blur.
 
 ---
 
