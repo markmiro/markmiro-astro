@@ -1,5 +1,4 @@
-import { getUnixTime } from "date-fns";
-import { parse } from "date-fns";
+import { format, getUnixTime, parse, subYears } from "date-fns";
 
 import _ from "lodash";
 
@@ -20,12 +19,29 @@ export function parseFrontmatterDateRange(dateRange: string) {
   }
 
   const [fr, to] = split(dateRange);
-  const frDate = parse(fr, PARSE_FORMAT, new Date());
+  let frDate = parse(fr, PARSE_FORMAT, new Date());
   const toDate = parse(to, PARSE_FORMAT, new Date());
 
   if (!toDate) return [frDate, frDate];
 
+  // "Sep 22-Feb 3, 2023" crosses New Year, so it started the year before.
+  if (frDate > toDate) frDate = subYears(frDate, 1);
+
   return [frDate, toDate];
+}
+
+/**
+ * A compact month range: "May 2025", "May–Sep 2025", "Dec 2022–Jan 2023".
+ */
+export function formatFrontmatterDateRange(dateRange: string) {
+  const [fr, to] = parseFrontmatterDateRange(dateRange);
+  const frMonth = format(fr, "MMM yyyy");
+  const toMonth = format(to, "MMM yyyy");
+  if (frMonth === toMonth) return toMonth;
+  if (fr.getFullYear() === to.getFullYear()) {
+    return `${format(fr, "MMM")}–${toMonth}`;
+  }
+  return `${frMonth}–${toMonth}`;
 }
 
 export function compareFrontmatterDateRangeDesc(a: Dated, b: Dated) {

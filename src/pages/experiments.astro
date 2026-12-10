@@ -1,0 +1,40 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { allExperiments } from "@/lib/_content";
+
+/* Same one-line rows as the homepage's personal projects list. */
+const experiments = allExperiments.filter((ex) => ex.draft !== true);
+const where = (text = "") => text.replace(/^View on /, "");
+---
+
+<Layout title="Experiments" description="Small code experiments and sketches.">
+  <div class="px-8 py-16 md:px-10 md:py-24">
+    <div class="ml-auto mr-auto max-w-lg md:max-w-3xl lg:max-w-6xl">
+      <h1 class="mb-6 text-sm font-bold uppercase tracking-wider text-c60">
+        Experiments
+      </h1>
+      <ul class="border-t border-c12">
+        {experiments.map((ex) => (
+          <li class="border-b border-c12">
+            <a
+              href={ex.primaryLink}
+              class="group flex items-baseline gap-4 py-3.5 hover:bg-c4 focus-visible:bg-c4 -mx-2 px-2"
+            >
+              <span class="min-w-0 text-balance font-bold sm:shrink-0 group-hover:underline">
+                {ex.title}
+              </span>
+              {ex.description && (
+                <span class="hidden sm:block truncate text-sm text-c60">
+                  {ex.description}
+                </span>
+              )}
+              <span class="ml-auto shrink-0 whitespace-nowrap text-sm text-c60">
+                {where(ex.primaryLinkText)} ↗
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Layout>

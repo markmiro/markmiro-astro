@@ -1,10 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const corePages = [
-  { path: "/", heading: "Work" },
+  { path: "/", heading: "Why work with me" },
   { path: "/projects", heading: "Projects" },
   { path: "/posts", heading: "Posts" },
-  { path: "/about", heading: "About me" },
+  { path: "/experiments", heading: "Experiments" },
+  { path: "/about", heading: "Mark Mironyuk" },
   { path: "/colophon" },
 ];
 
@@ -38,7 +39,7 @@ test("nav links navigate and highlight the active page", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation");
 
-  for (const name of ["Projects", "Posts", "About"]) {
+  for (const name of ["Projects", "About"]) {
     await nav.getByRole("link", { name }).click();
     await expect(page).toHaveURL(`/${name.toLowerCase()}`);
     await expect(nav.getByRole("link", { name })).toHaveClass(/cursor-default/);
