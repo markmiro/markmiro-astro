@@ -58,6 +58,32 @@
 }
 
 @layer base {
+  /*
+    No orphans: wrapped text never ends with one word alone on its last line.
+    Headings also even out their line lengths. Elements can still opt out
+    with Tailwind's text-wrap utilities.
+  */
+  p,
+  li,
+  dd,
+  dt,
+  blockquote,
+  figcaption,
+  td,
+  th,
+  label,
+  time {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
   *,
   ::after,
   ::before,

@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import {
   compareFrontmatterDateRangeDesc,
-  parseFrontmatterDateRange,
+  formatFrontmatterDateRange,
 } from "@/lib/misc";
 import ProjectImageThumb from "@/components/ProjectImageThumb.astro";
 
@@ -18,8 +18,6 @@ import ProjectImageThumb from "@/components/ProjectImageThumb.astro";
 const projects = (
   await getCollection("projects", ({ data }) => data.draft !== true)
 ).sort(compareFrontmatterDateRangeDesc);
-
-const year = (date: string) => parseFrontmatterDateRange(date)[1].getFullYear();
 ---
 
 <ul class="border-t border-c12" data-project-list>
@@ -28,9 +26,9 @@ const year = (date: string) => parseFrontmatterDateRange(date)[1].getFullYear();
       <a
         href={`/projects/${project.id}`}
         data-project-row={project.id}
-        class="group flex items-baseline gap-4 py-2.5 hover:bg-c4 focus-visible:bg-c4 -mx-2 px-2"
+        class="group flex items-baseline gap-4 py-3.5 hover:bg-c4 focus-visible:bg-c4 -mx-2 px-2"
       >
-        <span class="font-bold shrink-0 group-hover:underline">
+        <span class="min-w-0 text-balance font-bold sm:shrink-0 group-hover:underline">
           {project.data.title}
         </span>
         {project.data.description && (
@@ -38,8 +36,8 @@ const year = (date: string) => parseFrontmatterDateRange(date)[1].getFullYear();
             {project.data.description}
           </span>
         )}
-        <span class="ml-auto shrink-0 text-sm tabular-nums text-c60">
-          {year(project.data.date)}
+        <span class="ml-auto shrink-0 whitespace-nowrap text-sm tabular-nums text-c60">
+          {formatFrontmatterDateRange(project.data.date)}
         </span>
       </a>
     </li>
