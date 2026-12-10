@@ -80,6 +80,12 @@
   }
 }
 
+/* Long unbroken tweet text (hashes, URLs) wraps instead of overflowing. */
+astro-embed-tweet {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
 /* Unlayered so it beats the typography plugin's own colors. */
 .prose {
   --tw-prose-body: var(--c75);

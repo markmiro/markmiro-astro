@@ -51,9 +51,6 @@ const image = Astro.props.image || frontmatter?.image || "";
     <slot name="end" />
     <Footer />
     <style is:global>
-      .tweet-body {
-        word-break: break-word;
-      }
       /* mm stands for "Mark Miro" */
       .mm-comma-item::after {
         content: "•";
