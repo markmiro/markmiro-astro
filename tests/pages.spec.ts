@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const corePages = [
-  { path: "/", heading: "Latest" },
+  { path: "/", heading: "Work" },
   { path: "/projects", heading: "Projects" },
   { path: "/posts", heading: "Posts" },
   { path: "/about", heading: "About me" },

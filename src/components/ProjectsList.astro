@@ -1,0 +1,115 @@
+---
+import { getCollection } from "astro:content";
+import {
+  compareFrontmatterDateRangeDesc,
+  parseFrontmatterDateRange,
+} from "@/lib/misc";
+import ProjectImageThumb from "@/components/ProjectImageThumb.astro";
+
+/*
+  One line per project. With a mouse, hovering a line shows its screenshot
+  next to the cursor. Touch screens just get the links.
+
+  The previews all sit in one fixed layer that stays in the viewport (at
+  opacity 0) instead of `display: none`, so recolorImages.ts still sees them
+  and recolors them into the picked preset before they're shown.
+*/
+
+const projects = (
+  await getCollection("projects", ({ data }) => data.draft !== true)
+).sort(compareFrontmatterDateRangeDesc);
+
+const year = (date: string) => parseFrontmatterDateRange(date)[1].getFullYear();
+---
+
+<ul class="border-t border-c12" data-project-list>
+  {projects.map((project) => (
+    <li class="border-b border-c12">
+      <a
+        href={`/projects/${project.id}`}
+        data-project-row={project.id}
+        class="group flex items-baseline gap-4 py-2.5 hover:bg-c4 focus-visible:bg-c4 -mx-2 px-2"
+      >
+        <span class="font-bold shrink-0 group-hover:underline">
+          {project.data.title}
+        </span>
+        {project.data.description && (
+          <span class="hidden sm:block truncate text-sm text-c60">
+            {project.data.description}
+          </span>
+        )}
+        <span class="ml-auto shrink-0 text-sm tabular-nums text-c60">
+          {year(project.data.date)}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<div
+  data-project-preview
+  aria-hidden="true"
+  class="pointer-events-none fixed left-0 top-0 z-50 w-80 opacity-0 transition-opacity duration-150"
+>
+  {projects.map((project) => (
+    <div
+      data-project-preview-item={project.id}
+      class="absolute inset-x-0 top-0 opacity-0"
+    >
+      <ProjectImageThumb slug={project.id} src={project.data.image} alt="" />
+    </div>
+  ))}
+</div>
+
+<script>
+  const preview = document.querySelector<HTMLElement>("[data-project-preview]");
+  const items = document.querySelectorAll<HTMLElement>(
+    "[data-project-preview-item]",
+  );
+  const OFFSET = 24;
+  let active: string | null = null;
+
+  function show(id: string) {
+    active = id;
+    for (const item of items) {
+      item.style.opacity = item.dataset.projectPreviewItem === id ? "1" : "0";
+    }
+    if (preview) preview.style.opacity = "1";
+  }
+
+  function hide() {
+    active = null;
+    if (preview) preview.style.opacity = "0";
+  }
+
+  // Beside the cursor, flipped to the other side near the viewport's edges.
+  function moveTo(x: number, y: number) {
+    if (!preview) return;
+    const { width } = preview.getBoundingClientRect();
+    const height = width / 2;
+    const left =
+      x + OFFSET + width > window.innerWidth ? x - OFFSET - width : x + OFFSET;
+    const top = Math.min(
+      Math.max(y - height / 2, 8),
+      window.innerHeight - height - 8,
+    );
+    preview.style.transform = `translate(${left}px, ${top}px)`;
+  }
+
+  for (const row of document.querySelectorAll<HTMLElement>(
+    "[data-project-row]",
+  )) {
+    const id = row.dataset.projectRow!;
+    // Scrolling hides the preview, so moving again brings it back.
+    const follow = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      moveTo(e.clientX, e.clientY);
+      if (active !== id) show(id);
+    };
+    row.addEventListener("pointerenter", follow);
+    row.addEventListener("pointermove", follow);
+    row.addEventListener("pointerleave", hide);
+  }
+
+  window.addEventListener("scroll", hide, { passive: true });
+</script>
