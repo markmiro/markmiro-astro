@@ -1919,8 +1919,8 @@ packages:
   html-void-elements@3.0.0:
     resolution: {integrity: sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg==}
 
-  http-cache-semantics@4.2.0:
-    resolution: {integrity: sha512-dTxcvPXqPvXBQpq5dUr6mEMJX4oIEFv6bwom3FDwKRDsuIjjJGANqhBuoAn9c1RQJIdAKav33ED65E2ys+87QQ==}
+  http-cache-semantics@4.3.0:
+    resolution: {integrity: sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==}
 
   huet-react@https://codeload.github.com/markmiro/huet/tar.gz/7d387c45ca99e19646cfb4cebf8daaca36d8d3e1:
     resolution: {gitHosted: true, integrity: sha512-q7ROv3D1TdcLYIydD2elN93sd1XMuCmUTEbOX4gWuxSs3CCLtH4NA3jrbI4O/Yy4T6c9bsjFoSSmLVbAgdKtWA==, tarball: https://codeload.github.com/markmiro/huet/tar.gz/7d387c45ca99e19646cfb4cebf8daaca36d8d3e1}
@@ -4234,7 +4234,7 @@ snapshots:
       get-tsconfig: 5.0.0-beta.4
       github-slugger: 2.0.0
       html-escaper: 3.0.3
-      http-cache-semantics: 4.2.0
+      http-cache-semantics: 4.3.0
       js-yaml: 4.3.2
       jsonc-parser: 3.3.1
       magic-string: 1.4.2
@@ -4607,7 +4607,7 @@ snapshots:
 
   html-void-elements@3.0.0: {}
 
-  http-cache-semantics@4.2.0: {}
+  http-cache-semantics@4.3.0: {}
 
   huet-react@https://codeload.github.com/markmiro/huet/tar.gz/7d387c45ca99e19646cfb4cebf8daaca36d8d3e1(@types/react@19.3.0)(date-fns@4.4.0)(huet@https://codeload.github.com/markmiro/huet/tar.gz/aeb24139270190deec3a696428d3fa46f2fe8ced)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
     dependencies:
